@@ -1,0 +1,72 @@
+# Unpublished sequencing and genomic data
+data/
+reference/
+
+# Large generated analysis directories
+QC/
+logs/
+phylogeny/
+rohan/
+
+# Exploratory or superseded scripts are not part of the final public workflow
+exploratory_scripts/
+
+# SLURM and general log files
+slurm-*.out
+*.out
+*.err
+*.log
+
+# Large sequencing and genomics file types
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+*.csi
+*.cram
+*.vcf
+*.vcf.gz
+*.bcf
+
+# Reference and index files
+*.fna
+*.fa
+*.fasta
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.fai
+*.dict
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Keep the documented final repository content
+!environments/
+!environments/**
+!metadata/
+!metadata/**
+!results/
+!results/**
+!scripts/
+!scripts/**
+!README.md
+!.gitignore
