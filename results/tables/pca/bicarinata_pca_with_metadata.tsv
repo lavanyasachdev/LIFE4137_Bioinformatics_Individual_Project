@@ -1,0 +1,12 @@
+IID	FID	PC1	PC2	PC3	PC4	PC5	PC6	PC7	PC8	PC9	PC10	species	location	family	chirality	latitude	longitude	notes
+MP11	MP11	-0.0163257	0.455191	-0.19764	-0.0129693	0.0220509	0.00414605	0.0355711	0.341797	-0.171541	-0.7172	Archachatina_bicarinata	Sao_Tome	Achatinidae	sinistral	NA	NA	none
+MP12	MP12	0.0472506	0.448078	0.050508	0.00374681	-0.0270356	0.0573538	-0.0499283	-0.834846	-0.0051832	-0.00352171	Archachatina_bicarinata	Sao_Tome	Achatinidae	sinistral	NA	NA	none
+MP13	MP13	0.294534	-0.217344	-0.115296	0.178527	-0.571574	-0.252858	0.580763	-0.0307254	-0.0300908	0.0129753	Archachatina_bicarinata	Principe	Achatinidae	sinistral	NA	NA	none
+MP14	MP14	0.27274	-0.214981	0.00870856	-0.88151	0.0756328	-0.0468426	-0.0500732	0.00300385	-0.0297694	0.00576719	Archachatina_bicarinata	Principe	Achatinidae	sinistral	NA	NA	none
+MP15	MP15	0.279759	-0.197115	-0.0605866	0.326173	0.635412	-0.51477	-0.0886377	-0.0335956	-0.062413	0.0171621	Archachatina_bicarinata	Principe	Achatinidae	sinistral	NA	NA	none
+MP17	MP17	0.0743232	-0.271549	-0.0329808	0.157241	0.329264	0.759908	0.311692	-0.0116693	0.135798	-0.049103	Archachatina_bicarinata	Principe	Achatininae	sinistral	1.589659	7.406166	low_yield_light_ill
+MP20	MP20	-0.0166179	0.20639	0.642084	0.0364292	-0.0440403	-0.106958	-0.000773802	0.247845	0.612619	0.0501039	Archachatina_bicarinata	Sao_Tome	Achatinidae	sinistral	NA	NA	none
+MP21	MP21	-0.634949	-0.18098	-0.505367	-0.0591253	-0.0392095	-0.158682	-0.0742754	-0.0629492	0.420923	0.0301956	Archachatina_bicarinata	Sao_Tome	Achatinidae	sinistral	NA	NA	none
+MP22	MP22	0.261079	-0.205546	-0.0701369	0.232927	-0.383037	0.206543	-0.736263	0.0809884	-0.0380722	0.00607627	Archachatina_bicarinata	Principe	Achatinidae	sinistral	NA	NA	none
+MP23	MP23	-0.52906	-0.266433	0.478196	0.0254368	-0.0434816	-0.0350424	0.0109267	-0.0329482	-0.568047	-0.0433714	Archachatina_bicarinata	Sao_Tome	Achatinidae	sinistral	NA	NA	none
+MP26	MP26	-0.0327332	0.44429	-0.197489	-0.00687465	0.0460184	0.087204	0.0609979	0.333099	-0.264224	0.690916	Archachatina_bicarinata	Sao_Tome	Achatinidae	sinistral	NA	NA	none

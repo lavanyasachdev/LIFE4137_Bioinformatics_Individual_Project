@@ -1,0 +1,7 @@
+IID	FID	PC1	PC2	PC3	PC4	PC5	species	location	family	chirality	latitude	longitude	notes
+MP16	MP16	0.534201	-0.740226	-0.00247917	0.00316555	-0.00353188	Petriola_monticola	Monte_Carno	Achatinidae_Petriolinae_unclear	dextral	0.138282	6.567666	probable_species
+MP2	MP2	-0.288277	0.0193392	0.329867	0.800412	0.0195876	Petriola_marmorea	Monte_Cafe	Achatinidae_Petriolinae_unclear	dextral	0.298766	6.600432	probable_species
+MP24	MP24	-0.288412	0.012485	0.644881	-0.577668	-0.02058	Petriola_marmorea	Lagoa_Amelia	Achatinidae_Petriolinae_unclear	dextral	0.281	6.591	none
+MP25	MP25	-0.287665	0.0152342	-0.482033	-0.130864	0.707721	Petriola_marmorea	Monte_Carno	Achatinidae_Petriolinae_unclear	sinistral	NA	NA	sinistral_petriola_sample
+MP6	MP6	-0.288294	0.021727	-0.492897	-0.0921755	-0.705906	Petriola_marmorea	Monte_Carno	Achatinidae_Petriolinae_unclear	sinistral	0.139212	6.565184	sinistral_petriola_sample
+MP8	MP8	0.618449	0.67144	0.00266094	-0.00287085	0.00270972	Petriola_clavus	Monte_Cafe	Achatinidae_Petriolinae_unclear	dextral	0.298	6.601	none

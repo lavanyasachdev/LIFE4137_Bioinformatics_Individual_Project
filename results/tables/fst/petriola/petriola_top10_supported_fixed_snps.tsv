@@ -1,0 +1,11 @@
+LABEL	CHROM	POS	REF	ALT	MP2_GT	MP24_GT	MP6_GT	MP25_GT	MIN_DP	MIN_GQ	SEGREGATION_PATTERN
+S1	CM019695.1	25775948	T	C	0/0	0/0	1/1	1/1	14	42	fixed_opposite_homozygous
+S2	CM019694.1	40745032	T	C	1/1	1/1	0/0	0/0	13	32	fixed_opposite_homozygous
+S3	CM019717.1	16116448	C	T	1/1	1/1	0/0	0/0	12	32	fixed_opposite_homozygous
+S4	CM019691.1	54699602	T	C	1/1	1/1	0/0	0/0	10	30	fixed_opposite_homozygous
+S5	CM019699.1	34594570	A	G	1/1	1/1	0/0	0/0	10	30	fixed_opposite_homozygous
+S6	CM019691.1	93272163	G	A	1/1	1/1	0/0	0/0	12	29	fixed_opposite_homozygous
+S7	CM019691.1	11312274	C	T	1/1	1/1	0/0	0/0	10	29	fixed_opposite_homozygous
+S8	CM019701.1	20122751	T	C	0/0	0/0	1/1	1/1	10	29	fixed_opposite_homozygous
+S9	CM019700.1	25315481	T	C	1/1	1/1	0/0	0/0	11	26	fixed_opposite_homozygous
+S10	CM019719.1	45312009	G	A	1/1	1/1	0/0	0/0	11	26	fixed_opposite_homozygous
