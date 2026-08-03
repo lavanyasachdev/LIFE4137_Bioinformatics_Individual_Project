@@ -1,0 +1,15 @@
+../data/bam/MP4.rmd.bam
+../data/bam/MP5.rmd.bam
+../data/bam/MP9.rmd.bam
+../data/bam/MP10.rmd.bam
+../data/bam/MP11.rmd.bam
+../data/bam/MP12.rmd.bam
+../data/bam/MP13.rmd.bam
+../data/bam/MP14.rmd.bam
+../data/bam/MP15.rmd.bam
+../data/bam/MP17.rmd.bam
+../data/bam/MP20.rmd.bam
+../data/bam/MP21.rmd.bam
+../data/bam/MP22.rmd.bam
+../data/bam/MP23.rmd.bam
+../data/bam/MP26.rmd.bam

@@ -1,0 +1,6 @@
+../data/bam/MP2.rmd.bam
+../data/bam/MP6.rmd.bam
+../data/bam/MP8.rmd.bam
+../data/bam/MP16.rmd.bam
+../data/bam/MP24.rmd.bam
+../data/bam/MP25.rmd.bam
