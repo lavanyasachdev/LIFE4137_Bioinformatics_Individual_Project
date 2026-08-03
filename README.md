@@ -1,10 +1,8 @@
-# LIFE4137_Bioinformatics_Individual_Project
-LIFE4137 MSc Bioinformatics Individual Project on Whole-Genome Analysis of Shell Chirality in *Petriola* and Population Genomics of *Archachatina*
+# Whole-Genome Analysis of Shell Chirality in *Petriola* and Population Genomics of *Archachatina*
 
+**LIFE4137 MSc Bioinformatics Individual Research Project** 
 **MSc Bioinformatics, University of Nottingham, 2025–2026**  
 **Author: Lavanya Sachdev**
-
-# Whole-genome analysis of chirality-associated variation in *Petriola* and island population structure in *Archachatina bicarinata*
 
 ## Project overview
 
@@ -171,6 +169,25 @@ conda list -n snails_phylo
 | phangorn | 2.12.1 | `snails_phylo` Conda environment |
 | NCBI BLAST+ | 2.14.1 | Ada module `blast-uoneasy/2.14.1-gompi-2023a` |
 | ROHan | Locally installed source build | Installed from the official ROHan repository |
+
+### Additional software
+
+NCBI BLAST+ was loaded on the University of Nottingham Ada HPC using:
+
+```bash
+module load blast-uoneasy/2.14.1-gompi-2023a
+```
+
+ROHan was installed from its official source repository. A general installation is:
+
+```bash
+git clone --depth 1 https://github.com/grenaud/rohan.git
+cd rohan
+make
+export PATH="$PWD/bin:$PATH"
+```
+
+ROHan requires a C++11-compatible compiler and its documented build dependencies. The executable must be available as `rohan` before running Scripts 27 and 28.
 
 ## Preparing the runtime directory
 
