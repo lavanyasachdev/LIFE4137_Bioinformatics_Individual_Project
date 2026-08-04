@@ -36,7 +36,7 @@ All final scripts are numbered from `01` to `28`. The script number is also the 
 
 The raw Illumina sequencing reads and sample-level genomic datasets used in this project are unpublished and are therefore **not included in this public repository**. Access may be requested from the project supervisor, Dr Angus Davison.
 
-This repository contains the analysis scripts, Conda environment specifications, workflow documentation, grouping metadata required to understand the analysis, and final summary outputs. Large generated files, including trimmed FASTQ files, BAM files, VCF files, reference indexes, QC reports, and intermediate phylogenetic or ROHan outputs, are excluded.
+This repository contains the analysis scripts, Conda environment specifications, workflow documentation, grouping metadata required to understand the analysis, and final summary outputs. Large generated files, including trimmed FASTQ files, BAM files, VCF files, reference indexes, QC reports, and intermediate phylogenetic or ANGSD outputs, are excluded.
 
 ## Dataset description
 
