@@ -1,4 +1,4 @@
-# Whole-Genome Analysis of Shell Chirality in *Petriola* and Population Genomics of *Archachatina*
+# Whole-Genome Analysis of Shell Chirality in *Petriola marmorea* and Population Genomics of *Archachatina bicarinata*
 
 **LIFE4137 MSc Bioinformatics Individual Research Project** 
 **MSc Bioinformatics, University of Nottingham, 2025–2026**  
@@ -20,7 +20,7 @@ The pipeline performs:
 - differentiation analysis between dextral and sinistral *Petriola marmorea*;
 - candidate-SNP quality assessment and BLASTX homology searches;
 - island differentiation analysis in *Archachatina bicarinata*; and
-- estimation of heterozygosity and runs of homozygosity using ROHan.
+- estimation of Watterson's theta, nucleotide diversity and Tajima's D using ANGSD.
 
 All final scripts are numbered from `01` to `28`. The script number is also the execution order.
 
@@ -29,12 +29,12 @@ All final scripts are numbered from `01` to `28`. The script number is also the 
 1. Build a reproducible whole-genome resequencing workflow for the available land-snail samples.
 2. Examine genomic relationships among *Petriola* samples and identify variants differentiated between dextral and sinistral *P. marmorea*.
 3. Investigate genomic differentiation between *A. bicarinata* collected on São Tomé and Príncipe.
-4. Estimate heterozygosity and runs of homozygosity in *Archachatina* and *Columna* samples.
+4. Compare genome-wide diversity and site-frequency-spectrum statistics between the São Tomé and Príncipe populations of *A. bicarinata*.
 5. Retain clear summary outputs that can be linked directly to the dissertation Methods and Results.
 
 ## Data availability
 
-The raw Illumina sequencing reads and sample-level genomic datasets used in this project are unpublished and are therefore **not included in this public repository**. Access may be requested from the project supervisor, Professor Angus Davison.
+The raw Illumina sequencing reads and sample-level genomic datasets used in this project are unpublished and are therefore **not included in this public repository**. Access may be requested from the project supervisor, Dr Angus Davison.
 
 This repository contains the analysis scripts, Conda environment specifications, workflow documentation, grouping metadata required to understand the analysis, and final summary outputs. Large generated files, including trimmed FASTQ files, BAM files, VCF files, reference indexes, QC reports, and intermediate phylogenetic or ROHan outputs, are excluded.
 
@@ -62,7 +62,7 @@ The principal comparisons were:
 
 - *P. marmorea*: MP2 and MP24, dextral; MP6 and MP25, sinistral.
 - *A. bicarinata*: six São Tomé samples and five Príncipe samples.
-- ROHan: 15 *Archachatina* and *Columna* samples.
+- ANGSD population diversity: six São Tomé samples and five Príncipe samples analysed separately.
 
 ### Input and generated data
 
@@ -108,8 +108,8 @@ The reference genome and its generated BWA, SAMtools and Picard indexes are not 
 ├── scripts/
 │   ├── 01_make_raw_fastq_list.sh
 │   ├── ...
-│   └── 28_summarise_and_plot_rohan.sh
-├── WORKLOG.md
+│   └── 28_summarise_angsd_island_diversity.sh
+├── workflow.png
 ├── .gitignore
 └── README.md
 ```
@@ -122,7 +122,7 @@ reference/
 QC/
 logs/
 phylogeny/
-rohan/
+angsd/
 ```
 
 ## Software and installation
@@ -168,7 +168,7 @@ conda list -n snails_phylo
 | ape | 5.8-1 | `snails_phylo` Conda environment |
 | phangorn | 2.12.1 | `snails_phylo` Conda environment |
 | NCBI BLAST+ | 2.14.1 | Ada module `blast-uoneasy/2.14.1-gompi-2023a` |
-| ROHan | Locally installed source build | Installed from the official ROHan repository |
+| ANGSD | 0.940 | `snails_phylo` Conda environment |
 
 ### Additional software
 
@@ -177,17 +177,6 @@ NCBI BLAST+ was loaded on the University of Nottingham Ada HPC using:
 ```bash
 module load blast-uoneasy/2.14.1-gompi-2023a
 ```
-
-ROHan was installed from its official source repository. A general installation is:
-
-```bash
-git clone --depth 1 https://github.com/grenaud/rohan.git
-cd rohan
-make
-export PATH="$PWD/bin:$PATH"
-```
-
-ROHan requires a C++11-compatible compiler and its documented build dependencies. The executable must be available as `rohan` before running Scripts 27 and 28.
 
 ## Preparing the runtime directory
 
@@ -204,7 +193,7 @@ QC \
 logs/out \
 logs/err \
 phylogeny \
-rohan
+angsd/island_diversity
 ```
 
 ## User configuration before execution
@@ -257,8 +246,8 @@ The scripts were written for SLURM on the University of Nottingham Ada HPC. Befo
 | 24 | `24_make_petriola_final_candidates.sh` | Retain BLASTX hits spanning each SNP and create the final candidate table. | Supported SNPs, SNP regions and BLASTX results | Overlap tables and `petriola_final_candidate_snps.tsv` | `snails` |
 | 25 | `25_bicarinata_island_fst.sh` | Calculate per-site and 50 kb FST between São Tomé and Príncipe *A. bicarinata*. | Filtered Archachatina/Columna VCF and metadata | Subset VCF, island lists and FST outputs | `snails` |
 | 26 | `26_plot_bicarinata_island_fst.sh` | Plot 50 kb island FST and report the top windows. | Windowed FST and reference index | FST plot and top-five window table | `snails` |
-| 27 | `27_run_rohan_final.sh` | Estimate heterozygosity and ROH for 15 Archachatina/Columna samples. | Reference, duplicate-removed BAMs and filtered group VCF | Individual ROHan outputs | `snails` plus local ROHan build |
-| 28 | `28_summarise_and_plot_rohan.sh` | Summarise ROHan estimates and plot effective coverage against theta. | Individual ROHan outputs and metadata | Final ROHan summary and diagnostic plot | `snails` |
+| 27 | `27_run_angsd_island_diversity.sh` | Estimate population diversity separately for São Tomé and Príncipe using genotype likelihoods and a folded site-frequency spectrum. | Reference genome and duplicate-removed *A. bicarinata* BAM files | SAF files, folded SFS, per-site theta estimates and 50 kb diversity statistics | `snails_phylo` |
+| 28 | `28_summarise_angsd_island_diversity.sh` | Summarise ANGSD diversity estimates for both islands. | ANGSD scaffold and 50 kb outputs | Final population-diversity summary table | `snails_phylo` |
 
 ## Execution order
 
@@ -297,8 +286,8 @@ sbatch 23_blast_petriola_supported_snps.sh
 sbatch 24_make_petriola_final_candidates.sh
 sbatch 25_bicarinata_island_fst.sh
 sbatch 26_plot_bicarinata_island_fst.sh
-sbatch 27_run_rohan_final.sh
-sbatch 28_summarise_and_plot_rohan.sh
+sbatch 27_run_angsd_island_diversity.sh
+sbatch 28_summarise_angsd_island_diversity.sh
 ```
 
 Monitor jobs with:
@@ -337,8 +326,14 @@ The following values were produced by the final workflow and can be used to chec
 | *A. bicarinata* island comparison | 6 São Tomé versus 5 Príncipe samples |
 | *A. bicarinata* per-site SNPs tested | 1,929,330 |
 | *A. bicarinata* 50 kb windows | 28,663 |
-| Final ROHan sample summaries | 15 |
-| Samples with one reported 1 Mb ROH | MP13, MP15 and MP23 |
+| São Tomé ANGSD effective sites | 345,048,898 |
+| Príncipe ANGSD effective sites | 336,184,469 |
+| São Tomé Watterson's theta per site | 0.0158005 |
+| Príncipe Watterson's theta per site | 0.0157525 |
+| São Tomé nucleotide diversity per site | 0.0166942 |
+| Príncipe nucleotide diversity per site | 0.0172032 |
+| São Tomé median windowed Tajima's D | 0.2461 |
+| Príncipe median windowed Tajima's D | 0.4407 |
 
 Small numerical differences may occur if the input data, software versions or filtering parameters are changed.
 
@@ -379,10 +374,9 @@ Each final tree is provided as PNG and PDF:
 - `results/figures/fst/bicarinata_50kb_fst_manhattan.png`
 - `results/tables/fst/bicarinata/bicarinata_top5_50kb_fst_windows.tsv`
 
-### ROHan
+### ANGSD population diversity
 
-- `results/tables/rohan/rohan_final_summary.tsv`
-- `results/figures/rohan/rohan_coverage_vs_theta.png`
+- `results/tables/angsd/bicarinata_island_diversity_summary.tsv`
 
 ## Interpretation boundaries
 
@@ -390,7 +384,9 @@ Each final tree is provided as PNG and PDF:
 - Genome-wide structure among the six *Petriola* samples is strongly affected by species differences.
 - The *A. bicarinata* analysis tests island-associated population differentiation, not chirality.
 - BLASTX similarity supports putative protein homology but does not establish gene identity, functional effect or causality.
-- ROHan estimates should be interpreted cautiously because several samples had low effective coverage and all reads were mapped to a related-species reference genome.
+- The ANGSD analysis uses genotype likelihoods and a folded site-frequency spectrum because a reliable ancestral sequence was unavailable.
+- ANGSD diversity estimates should be interpreted cautiously because each island population had a small sample size and all reads were mapped to a related-species reference genome.
+- The overlapping 50 kb Tajima's D windows are not statistically independent and should be treated as descriptive summaries.
 
 ## Code organisation and development record
 
